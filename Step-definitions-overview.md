@@ -1,10 +1,10 @@
-This page describes step definitions for containers and images.
+This page describes step definitions for images and containers.
 
 ## Images
 
 ### Given
 
-Given clauses are optional in case, images need to be pulled first.
+Given clauses are optional, in case images need to be pulled first.
 
 | Definition/Example | what it does |
 | -----------| -----------|
@@ -46,3 +46,25 @@ Fields in a result of `docker inspect` are hierarchical, some fields are contain
 | Then within ([^ ]\*), '(.\*)' should be set|Looks in subsection (1st param) for (2nd) param,checks if field value is set and not-empty, i.e. within Config, 'Env' should be set |
 | Then within ([^ ]\*), '(.\*)' should not be set|inverse of the above|
  
+
+# Containers
+
+Clauses containers work on existing (not-running) and running containers. They are selected using _When_-Clauses
+
+## When
+
+| Definition/Example | what it does |
+| -----------| -----------|
+|when there is a ([running ]*)container named '(.*)'|Select running/existings containers (1st param) with exact name matches, i.e. when there is a running container name 'nginx_1_of_10' / when there is a container named 'registry'|
+|when there are ([running ]*)containers named like '(.*)'|Same as above, but selects multiple containers by treating 2nd param as a regular expression, i.e. when there are running containers named 'web[0-9]'|
+
+## Then
+
+Likewise to image clauses, _Then_ clauses use `docker inspect` to evaluate fields and compare the results.
+
+### Generic field comparison
+
+| Definition/Example | what it does |
+| -----------| -----------|
+|then container '(.*)' should be like '(.*)'|Inspection field (1st param) should match 2nd parameter, treated as a regexp|
+|then container '(.*)' should not be like '(.*)'|Inverse of the above|
