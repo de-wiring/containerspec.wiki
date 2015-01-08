@@ -9,7 +9,7 @@ Given clauses are optional in case, images need to be pulled first.
 | Definition/Example | what it does |
 | -----------| -----------|
 |Given i pull '([^:]+)'|Add tags latests, pulls the image :latest from docker index|
-|Giveni pull '(.*):(.*)'|Pulls the image from docker index|
+|Given i pull '(.\*):(.\*)'|Pulls the image from docker index|
 
 ### When
 
@@ -18,9 +18,9 @@ All images on local docker storage can be tested, probably not all at once, but 
 | Definition/Example | what it does |
 | -----------| -----------|
 |When there are images|selects all images on local storage for further inspection|
-|When there are images with repo '(.*)'|Selects all images with given repository (i.e. 'debian', 'debian:latest', 'debian:jessie') that are on local storage, for further inspection|
-|When there are images with tags like '(.*)'|Uses parameter as a _regular expression_ and select all images on local storage which Repository/Tag Strings match it, for further inspection, i.e. 'web[0-9]'|
-|When there are images tagged '(.*)'/|Selects image with exact matching tag, i.e. 'my_nginx:1.2.3.4' |
+|When there are images with repo '(.\*)'|Selects all images with given repository (i.e. 'debian', 'debian:latest', 'debian:jessie') that are on local storage, for further inspection|
+|When there are images with tags like '(.\*)'|Uses parameter as a _regular expression_ and select all images on local storage which Repository/Tag Strings match it, for further inspection, i.e. 'web[0-9]'|
+|When there are images tagged '(.\*)'/|Selects image with exact matching tag, i.e. 'my_nginx:1.2.3.4' |
 
 ### Then
 
@@ -28,21 +28,21 @@ After selecting subsets of images with _When_, _Then_ tests for fields to be pre
 
 | Definition/Example | what it does |
 | -----------| -----------|
-|'(.*)' should be set|checks if given field is set (non-null, not empty if array or map), i.e. 'Author'|
-|'(.*)' should not be set|checks if given image field is not set|
-|'(.\*)' should be '(.\*)'|checks if image field is exact string, i.e. 'Author' should be 'me@me.com'|
-|'(.\*)' should not be '(.*)'|checks if image field is not exact string, i.e. 'Author' should not be 'me@me.com'|
-|'(.\*)' should be like '(.\*)'|checks if image field matches regular expression, i.e. 'Author' should be like '.*@mycompany'|
-|'(.\*)' should not be like '(.\*)'|checks if image field matches regular expression, i.e. 'Author' should not be like '.*@mycompany'|
+|Then '(.\*)' should be set|checks if given field is set (non-null, not empty if array or map), i.e. 'Author'|
+|Then '(.\*)' should not be set|checks if given image field is not set|
+|Then '(.\*)' should be '(.\*)'|checks if image field is exact string, i.e. 'Author' should be 'me@me.com'|
+|Then '(.\*)' should not be '(.*)'|checks if image field is not exact string, i.e. 'Author' should not be 'me@me.com'|
+|Then '(.\*)' should be like '(.\*)'|checks if image field matches regular expression, i.e. 'Author' should be like '.*@mycompany'|
+|Then '(.\*)' should not be like '(.\*)'|checks if image field matches regular expression, i.e. 'Author' should not be like '.*@mycompany'|
 
 Fields in a result of `docker inspect` are hierarchical, some fields are contained in sections name 'Config' oder 'ContainerConfig'. The keyword `within` points to subsections.
 
 | Definition/Example | what it does |
 | -----------| -----------|
-| within ([^ ]\*), '(.\*)' should be like '(.\*)'|Looks in subsection (1st param) for (2nd) param, treats 3rd param as regular expression and checks for a match, i.e. within Config, 'Env' should be like 'NGINX_VERSION=1.7.8-1~wheezy' |
-| within ([^ ]\*), '(.\*)' should not be like '(.\*)'|inverse of the above |
-| within ([^ ]\*), '(.\*)' should be '(.\*)'|Looks in subsection (1st param) for (2nd) param,checks if 3rd param matches the field value exactly, i.e. within Config, 'Workdir' should be '/data' |
-| within ([^ ]\*), '(.\*)' should not be '(.\*)'|inverse of the above|
-| within ([^ ]\*), '(.\*)' should be set|Looks in subsection (1st param) for (2nd) param,checks if field value is set and not-empty, i.e. within Config, 'Env' should be set |
-| within ([^ ]\*), '(.\*)' should not be set|inverse of the above|
+| Then within ([^ ]\*), '(.\*)' should be like '(.\*)'|Looks in subsection (1st param) for (2nd) param, treats 3rd param as regular expression and checks for a match, i.e. within Config, 'Env' should be like 'NGINX_VERSION=1.7.8-1~wheezy' |
+| Then within ([^ ]\*), '(.\*)' should not be like '(.\*)'|inverse of the above |
+| Then within ([^ ]\*), '(.\*)' should be '(.\*)'|Looks in subsection (1st param) for (2nd) param,checks if 3rd param matches the field value exactly, i.e. within Config, 'Workdir' should be '/data' |
+| Then within ([^ ]\*), '(.\*)' should not be '(.\*)'|inverse of the above|
+| Then within ([^ ]\*), '(.\*)' should be set|Looks in subsection (1st param) for (2nd) param,checks if field value is set and not-empty, i.e. within Config, 'Env' should be set |
+| Then within ([^ ]\*), '(.\*)' should not be set|inverse of the above|
  
