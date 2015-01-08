@@ -55,8 +55,8 @@ Clauses containers work on existing (not-running) and running containers. They a
 
 | Definition/Example | what it does |
 | -----------| -----------|
-|when there is a ([running ]*)container named '(.*)'|Select running/existings containers (1st param) with exact name matches, i.e. when there is a running container name 'nginx_1_of_10' / when there is a container named 'registry'|
-|when there are ([running ]*)containers named like '(.*)'|Same as above, but selects multiple containers by treating 2nd param as a regular expression, i.e. when there are running containers named 'web[0-9]'|
+|when there is a ([running ]*)container named '(.\*)'|Select running/existings containers (1st param) with exact name matches, i.e. when there is a running container name 'nginx_1_of_10' / when there is a container named 'registry'|
+|when there are ([running ]*)containers named like '(.\*)'|Same as above, but selects multiple containers by treating 2nd param as a regular expression, i.e. when there are running containers named 'web[0-9]'|
 
 ## Then
 
@@ -64,7 +64,35 @@ Likewise to image clauses, _Then_ clauses use `docker inspect` to evaluate field
 
 ### Generic field comparison
 
+For top-level fields and fields in subsections.
+
 | Definition/Example | what it does |
 | -----------| -----------|
-|then container '(.*)' should be like '(.*)'|Inspection field (1st param) should match 2nd parameter, treated as a regexp|
-|then container '(.*)' should not be like '(.*)'|Inverse of the above|
+|then container '(.\*)' should be like '(.\*)'|Inspection field (1st param) should match 2nd parameter, treated as a regexp|
+|then container '(.\*)' should not be like '(.\*)'|Inverse of the above|
+|then within container ([^ ]\*), '(.\*)' should be '(.\*)'|i.e.  then within container HostConfig, 'Privileged' should be 'false'|
+|then within container ([^ ]\*), '(.\*)' should not be '(.\*)'|inverse of the above, i.e.  within container HostConfig, 'Privileged' should not be 'true'|
+|then within container ([^ ]\*), '(.\*)' should be like '(.\*)'|as above, but treats 3rd param as a regular expression i.e.  within container Config, 'Env' should be like 'TESTKEY1=TESTVALUE1'|
+|then within container ([^ ]\*), '(.\*)' should not be like '(.\*)'|inverse of the above, i.e.  within container Config, 'Env' should not be like 'non=existing'|
+
+This sounds too generic, so additional matchers are helpful for better readability:
+
+| Definition/Example | what it does |
+| -----------| -----------|
+|then (it|they) should run privileged|Checks if container(s) run(s) 'privileged'|
+|then (it|they) should not run privileged|Inverse of the above|
+
+**Environment**
+
+| Definition/Example | what it does |
+| -----------| -----------|
+|then its environment should include '(.\*)'|Checks if container environment variables include given one, i.e. Then its environment should include 'TESTKEY1'|
+|then its environment should not include '(.\*)'|Inverse, i.e. Then its environment should not include 'nonexisting'|
+
+**Volumes**
+
+| Definition/Example | what it does |
+| -----------| -----------|
+|container volume '(.\*)' should be mounted|Checks if container defines a volume mount with given name, i.e. Then container volume '/media' should be mounted|
+|container volume '(.\*)' should be mounted|Inverse, i.e.  container volume '/var' should not be mounted|
+
