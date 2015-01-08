@@ -2,8 +2,8 @@ This page describes step definitions for images and containers.
 
 A good overview can also be found in the test cases:
 
-- [https://github.com/de-wiring/containerspec/tree/master/tests/core-tests/features]
-- [https://github.com/de-wiring/containerspec/tree/master/tests/example-tests/features] 
+- [tests/core-tests/features](https://github.com/de-wiring/containerspec/tree/master/tests/core-tests/features)
+- [tests/example-tests/features](https://github.com/de-wiring/containerspec/tree/master/tests/example-tests/features)
 
 ## Images
 
@@ -130,5 +130,4 @@ This sounds too generic, so additional matchers are helpful for better readabili
 |(it|they) should be linked to '([^ ]+)'|Checks if containers are linked to another container, i.e. it should be linked to 'amb1'|
 |(it|they) should be not linked to '([^ ]+)'|Inverse.|
 |(it|they) should be linked to '([^ ]+)' with name '(.\*)'|As above, but also check for link name, i.e. it should be linked to 'amb1' with name 'ambassador'|
-
 
