@@ -2,8 +2,8 @@ This page describes step definitions for images and containers.
 
 A good overview can also be found in the test cases:
 
-- [tests/core-tests/features](https://github.com/de-wiring/containerspec/tree/master/tests/core-tests/features)
-- [tests/example-tests/features](https://github.com/de-wiring/containerspec/tree/master/tests/example-tests/features)
+- [https://github.com/de-wiring/containerspec/tree/master/tests/core-tests/features]
+- [https://github.com/de-wiring/containerspec/tree/master/tests/example-tests/features] 
 
 ## Images
 
@@ -60,8 +60,8 @@ Clauses containers work on existing (not-running) and running containers. They a
 
 | Definition/Example | what it does |
 | -----------| -----------|
-|when there is a ([running ]*)container named '(.\*)'|Select running/existings containers (1st param) with exact name matches, i.e. when there is a running container name 'nginx_1_of_10' / when there is a container named 'registry'|
-|when there are ([running ]*)containers named like '(.\*)'|Same as above, but selects multiple containers by treating 2nd param as a regular expression, i.e. when there are running containers named 'web[0-9]'|
+|when there is a ([running ]\*)container named '(.\*)'|Select running/existings containers (1st param) with exact name matches, i.e. when there is a running container name 'nginx_1_of_10' / when there is a container named 'registry'|
+|when there are ([running ]\*)containers named like '(.\*)'|Same as above, but selects multiple containers by treating 2nd param as a regular expression, i.e. when there are running containers named 'web[0-9]'|
 
 ## Then
 
@@ -103,8 +103,8 @@ This sounds too generic, so additional matchers are helpful for better readabili
 |then container volume '(.\*)' should not be mounted|Inverse, i.e.  container volume '/var' should not be mounted|
 |then container volume '(.\*)' should be mounted read-only|As above, but additionaly checks for volume being mounted read-only|
 |then container volume '(.\*)' should be mounted to host volume '(.\*)'|As above, but additionally checks host-side of volume mount, i.e. container volume '/media' should be mounted to host volume '/tmp'|
-|(it|they) should have volumes from '(.\*)'|Checks if containers mount volumes from other containers, i.e. it should have volumes from 'db'|
-|(it|they) should not have volumes from '(.\*)'|Inverse|
+|(it\|they) should have volumes from '(.\*)'|Checks if containers mount volumes from other containers, i.e. it should have volumes from 'db'|
+|(it\|they) should not have volumes from '(.\*)'|Inverse|
 
 
 **Ports**
@@ -119,15 +119,16 @@ This sounds too generic, so additional matchers are helpful for better readabili
 
 | Definition/Example | what it does |
 | -----------| -----------|
-|(it|they) should run as user '(.\*)'| Checks if containers run under given user identity, i.e. it should not run as user 'tomcat'|
-|(it|they) should not run as user '(.\*)'| Inverse, i.e. it should not run as user 'root'|
-|(it|they) should not run as root| as above, short form for root|
+|(it\|they) should run as user '(.\*)'| Checks if containers run under given user identity, i.e. it should not run as user 'tomcat'|
+|(it\|they) should not run as user '(.\*)'| Inverse, i.e. it should not run as user 'root'|
+|(it\|they) should not run as root| as above, short form for root|
 
 **Linking**
 
 | Definition/Example | what it does |
 | -----------| -----------|
-|(it|they) should be linked to '([^ ]+)'|Checks if containers are linked to another container, i.e. it should be linked to 'amb1'|
-|(it|they) should be not linked to '([^ ]+)'|Inverse.|
-|(it|they) should be linked to '([^ ]+)' with name '(.\*)'|As above, but also check for link name, i.e. it should be linked to 'amb1' with name 'ambassador'|
+|(it\|they) should be linked to '([^ ]+)'|Checks if containers are linked to another container, i.e. it should be linked to 'amb1'|
+|(it\|they) should be not linked to '([^ ]+)'|Inverse.|
+|(it\|they) should be linked to '([^ ]+)' with name '(.\*)'|As above, but also check for link name, i.e. it should be linked to 'amb1' with name 'ambassador'|
+
 
