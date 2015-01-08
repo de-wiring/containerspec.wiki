@@ -2,8 +2,8 @@ This page describes step definitions for images and containers.
 
 A good overview can also be found in the test cases:
 
-- [https://github.com/de-wiring/containerspec/tree/master/tests/core-tests/features]
-- [https://github.com/de-wiring/containerspec/tree/master/tests/example-tests/features] 
+- [tests/core-tests/features](https://github.com/de-wiring/containerspec/tree/master/tests/core-tests/features)
+- [tests/example-tests/features](https://github.com/de-wiring/containerspec/tree/master/tests/example-tests/features) 
 
 ## Images
 
