@@ -84,9 +84,9 @@ This sounds too generic, so additional matchers are helpful for better readabili
 
 | Definition/Example | what it does |
 | -----------| -----------|
-|then (it|they) should run privileged|Checks if container(s) run(s) 'privileged'|
-|then (it|they) should not run privileged|Inverse of the above|
-|(it|they) should run on image '(.*\)'| Checks that containers are created from given image, i.e. they should run on image 'debian:jessie' |
+|then (it\|they) should run privileged|Checks if container(s) run(s) 'privileged'|
+|then (it\|they) should not run privileged|Inverse of the above|
+|(it\|they) should run on image '(.*\)'| Checks that containers are created from given image, i.e. they should run on image 'debian:jessie' |
 
 **Environment**
 
