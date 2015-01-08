@@ -1,5 +1,10 @@
 This page describes step definitions for images and containers.
 
+A good overview can also be found in the test cases:
+
+- [https://github.com/de-wiring/containerspec/tree/master/tests/core-tests/features]
+- [https://github.com/de-wiring/containerspec/tree/master/tests/example-tests/features] 
+
 ## Images
 
 ### Given
@@ -81,6 +86,7 @@ This sounds too generic, so additional matchers are helpful for better readabili
 | -----------| -----------|
 |then (it|they) should run privileged|Checks if container(s) run(s) 'privileged'|
 |then (it|they) should not run privileged|Inverse of the above|
+|(it|they) should run on image '(.*\)'| Checks that containers are created from given image, i.e. they should run on image 'debian:jessie' |
 
 **Environment**
 
@@ -93,6 +99,36 @@ This sounds too generic, so additional matchers are helpful for better readabili
 
 | Definition/Example | what it does |
 | -----------| -----------|
-|container volume '(.\*)' should be mounted|Checks if container defines a volume mount with given name, i.e. Then container volume '/media' should be mounted|
-|container volume '(.\*)' should be mounted|Inverse, i.e.  container volume '/var' should not be mounted|
+|then container volume '(.\*)' should be mounted|Checks if container defines a volume mount with given name, i.e. Then container volume '/media' should be mounted|
+|then container volume '(.\*)' should not be mounted|Inverse, i.e.  container volume '/var' should not be mounted|
+|then container volume '(.\*)' should be mounted read-only|As above, but additionaly checks for volume being mounted read-only|
+|then container volume '(.\*)' should be mounted to host volume '(.\*)'|As above, but additionally checks host-side of volume mount, i.e. container volume '/media' should be mounted to host volume '/tmp'|
+|(it|they) should have volumes from '(.\*)'|Checks if containers mount volumes from other containers, i.e. it should have volumes from 'db'|
+|(it|they) should not have volumes from '(.\*)'|Inverse|
+
+
+**Ports**
+
+| Definition/Example | what it does |
+| -----------| -----------|
+|then container[s]* should expose port '([^ ]\*)'|Checks if port expose map include given port, i.e. container should expose port '9090'|
+|then container[s]* should not expose port '([^ ]\*)'|Inverse, i.e. container should not expose port '22'|
+|then container[s]* should expose port '([^ ]\*)' on host port '(.\*)'|Checks host side of port, i.e.  container should expose port '9090' on host port '8080'|
+
+**User**
+
+| Definition/Example | what it does |
+| -----------| -----------|
+|(it|they) should run as user '(.\*)'| Checks if containers run under given user identity, i.e. it should not run as user 'tomcat'|
+|(it|they) should not run as user '(.\*)'| Inverse, i.e. it should not run as user 'root'|
+|(it|they) should not run as root| as above, short form for root|
+
+**Linking**
+
+| Definition/Example | what it does |
+| -----------| -----------|
+|(it|they) should be linked to '([^ ]+)'|Checks if containers are linked to another container, i.e. it should be linked to 'amb1'|
+|(it|they) should be not linked to '([^ ]+)'|Inverse.|
+|(it|they) should be linked to '([^ ]+)' with name '(.\*)'|As above, but also check for link name, i.e. it should be linked to 'amb1' with name 'ambassador'|
+
 
