@@ -150,4 +150,28 @@ Scenario: NGINX Base Image
 EOF
 ```
 
-This includes
+This snippet includes more examples, such as Environment entries to be present, volumes to be mounted etc. It can be run using `dewiring/spec_cucumber` container, pretty much the same way as with serverspec above. 
+Setting an alias for it makes it easier to run:
+
+```
+$ alias containerspec="docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro -v `pwd`:/spec dewiring/spec_cucumber"
+
+$ containerspec
+Feature: NGINX-Image present and valid
+
+  Scenario: NGINX Base Image                                                  # features/nginx_image.feature:3
+    Given i pull 'nginx:1.7.8'                                                # /project_step_definitions/image_definitions.rb:51
+    When there are images tagged 'nginx:1.7.8'                                # /project_step_definitions/image_definitions.rb:78
+    Then 'Author' should be like 'NGINX Docker Maintainers'                   # /project_step_definitions/image_definitions.rb:105
+    Then within Config, 'Env' should be set                                   # /project_step_definitions/image_definitions.rb:181
+    Then within Config, 'Env' should be like 'NGINX_VERSION=1.7.8-1~wheezy'   # /project_step_definitions/image_definitions.rb:138
+    Then within Config, 'ExposedPorts' should be set                          # /project_step_definitions/image_definitions.rb:181
+    Then within Config, 'ExposedPorts' should be like '80/tcp'                # /project_step_definitions/image_definitions.rb:138
+    Then within Config, 'ExposedPorts' should be like '443/tcp'               # /project_step_definitions/image_definitions.rb:138
+    Then within Config, 'Volumes' should be like '/var/cache/nginx'           # /project_step_definitions/image_definitions.rb:138
+    Then within Config, 'Cmd' should be like '["nginx", "-g", "daemon off;"]' # /project_step_definitions/image_definitions.rb:138
+
+1 scenario (1 passed)
+10 steps (10 passed)
+0m3.040s
+```
