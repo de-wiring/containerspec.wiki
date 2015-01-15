@@ -8,4 +8,4 @@ This blog post is about test driven infrastructure in a docker-enabled environme
 * what properties they have (i.e. run as non-root, expose ports),
 * about containers being linked to other containers.
 
-It uses ruby, (serverspec)[www.serverspec.org] and cucumber to express these tests and make them executable in a very convient way, since the execution "engine" is shipped as a container as well. That means we can use containers to test a container setup!
+It uses ruby, [serverspec](www.serverspec.org) and cucumber to express these tests and make them executable in a very convient way, since the execution "engine" is shipped as a container as well. That means we can use containers to test a container setup!
