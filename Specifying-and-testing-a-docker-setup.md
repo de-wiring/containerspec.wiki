@@ -1,21 +1,21 @@
 This blog post is about test driven infrastructure in a docker-enabled environment. It shows how to specify and execute tests 
 
 * about what images are stored on local docker storage,
-* what properties these images have (i.e. where they come from) and
-* wether images comply to certain standard (i.e. pre-defined ports to be exposed).
-* about running containers,
-* what images they're build on,
-* what properties they have (i.e. run as non-root, expose ports),
+* what properties these images have (i.e. where they come from),
+* whether images comply to certain standard (i.e. pre-defined ports to be exposed).
+* about containers that are running (or not),
+* what images they're built on,
+* what properties they have (i.e. run as non-root, expose ports, ...),
 * about containers being linked to other containers.
 
 It uses ruby, [serverspec](www.serverspec.org) and cucumber to express these tests and make them executable in a very convient way, since the execution "engine" is shipped as a container as well. That means we can use containers to test a container setup!
 
 But why do this, why put labour into testing infrastructure things? Because
 
-* ... this way, developers or architects are able to specify not only a single service, but a system composed of services, running as containers on a single host. An "environment", whether this be development, staging or production.
-* ... this Specification is portable and can be executed on other hosts to ensure that environments are built identically.
+* ... this way, developers or architects are able to specify not only a single service, but a system composed of services, running as containers on a single host. A full "environment", whether this be development, staging or production.
+* ... the specification is portable and can be executed on other hosts to ensure that environments are built identically.
 * ... it can be used as a security measure, to ensure having the right containers in place, configured correctly.
-* ... it is a readable way of monitoring: yet written nagios checks like `docker ps | grep .. | wc -l` to check something? 
+* ... it is a readable way of monitoring: already written nagios checks like `docker ps | grep .. | wc -l` to check something? 
  
 ## Start
 
@@ -60,7 +60,7 @@ EOF
 
 More infos on serverspec and its syntax can be found on its [resource type page](http://serverspec.org/resource_types.html)
 
-To execute it, run spec_serverspec image, mount docker socket an the current directory to /spec:
+To execute it, run spec_serverspec image, mount the docker socket and the current directory to /spec:
 
 ```
 $ docker run \
@@ -90,7 +90,7 @@ Finished in 0.13388 seconds (files took 0.36542 seconds to load)
 3 examples, 0 failures
 ```
 
-Easy. Play around with the image names of the spec file to i.e. provoke errors. Also express the inverse meaning that for example an apache2 image should not be present:
+Easy. Play around with the image names of the spec file to i.e. provoke errors. Let's express the inverse meaning, for example an apache2 image should not be present:
 
 ```
 $ cat >no_apache_spec.rb <<EOF
@@ -252,12 +252,10 @@ Feature: Nginx container running correctly.
 (...)
 ```
 
-What happens if we tweak the image name to, say, nginx:1.7.9. Editing it in vi, running containerspec gives us:
+What happens if we tweak the image name to, say, `nginx:1.7.9`? Editing it in vi, running containerspec gives us:
 
 ```
 (...)
-eature: Nginx container running correctly.
-
   Scenario: NGINX Container                              # features/nginx_present.feature:3
     When there is a running container named 'demo_nginx' # /project_step_definitions/container_definitions.rb:29
     Then it should run on image 'nginx:1.7.9'            # /project_step_definitions/container_definitions.rb:240
@@ -270,7 +268,7 @@ cucumber features/nginx_present.feature:3 # Scenario: NGINX Container
 (...)
 ```
 
-Meep. It says `1 containers do not run on image nginx:1.7.9, but should: 7a0dd924222c`. Same when we change the When-Clause to match container named, say, 'demo_nginy':
+Meep, it says `1 containers do not run on image nginx:1.7.9, but should: 7a0dd924222c`. Same when we change the When-Clause to match container named, say, 'demo_nginy':
 
 ```
 $ containerspec
@@ -301,6 +299,31 @@ EOF
 
 ```
 
+Unlike serverspec, containerspec is able to address multiple images and containers in a single pass, so we can express things like:
+
+```
+$ cat >generics.feature <<EOF
+Feature: Security
+
+Scenario: No privileged, no ssh port exposed
+  When there are running containers named like 'demo_'
+  Then they should not run privileged
+  And containers should not expose port '22'
+EOF
+```
+
+This would check all containers named /demo_/. Ensure that it does by running a container named demo_ssh and exposing port 22:
+
+```
+$ docker run -p 22022:22 -tdi --name "demo_ssh" debian:jessie
+0d27c130182d259869b431dfb346e8e3ef339703349abf4124ec3380dbecec36
+$ containerspec
+(...)
+  And containers should not expose port '22'           # /project_step_definitions/container_definitions.rb:230
+      1 containers do expose port 22/tcp, but should not: 0d27c130182d (RuntimeError)
+(...)
+```
+
 The current set of matchers allows for checking
 
 * User ("should not run as root", "should run as ...")
@@ -310,6 +333,7 @@ The current set of matchers allows for checking
 * Linking ("it should be linked to ...")
 
 A more detailed example can be found in the [examples](https://github.com/de-wiring/containerspec/tree/master/tests/example-tests) section.
+
 
 ## Links
 
