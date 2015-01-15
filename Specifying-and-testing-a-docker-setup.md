@@ -34,6 +34,8 @@ $ docker pull node:0.10.33-slim
 $ docker pull redis:2.8.12
 ```
 
+## Specs for images
+
 First step would be to express that we expect these images to be present on local storage. Let's try this using serverspec:
 
 ```
@@ -183,3 +185,49 @@ How does it work?
 * *Then* uses `docker inspect` to query fields and compare with the spec.
 
 To learn more about supported Given/When/Then matchers, see the according [Wiki](https://github.com/de-wiring/containerspec/wiki/Step-definitions-overview) Page.
+
+## Specs for Containers
+
+Now great that we have images and they look ok, next step is to the same with running containers. Lets start an nginx:
+
+```
+$ docker run \
+	--detach \
+	--name "demo_nginx" \
+	-v /tmp:/etc/nginx/sites-enabled \
+	-p 8443:443 \
+	nginx:1.7.8
+26cd62727d604aede035256f87d9ca87d0870e66be7a1b9b23b40ea789744bbb
+```
+
+This does not do anything useful with nginx, but it mounts a volume and exposes a port.  Using serverspec we can express that i.e. a container by that name should be running, and it should have some properties:
+
+```
+$ cd ../serverspec
+$ cat >nginx_present_spec.rb <<EOF
+require 'spec_helper.rb'
+
+describe docker_container 'demo_nginx' do 
+  it { should exist }
+  it { should be_running }
+
+  it { should have_volume('/etc/nginx/sites-enabled','/tmp') }
+  its(['HostConfig.PortBindings']) { should include '443/tcp' } 
+
+end
+EOF
+
+$ serverspec
+(...)
+Docker container "demo_nginx"
+  should exist
+  should be running
+  should have volume "/etc/nginx/sites-enabled", "/tmp"
+  ["HostConfig.PortBindings"]
+    should include "443/tcp"
+(...)
+```
+
+## Links
+
+* [Examples for serverspec/docker resource types](https://github.com/serverspec/serverspec/pull/482)
