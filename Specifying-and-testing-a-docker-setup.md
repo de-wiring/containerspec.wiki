@@ -301,8 +301,15 @@ EOF
 
 ```
 
-These are 
+The current set of matchers allows for checking
 
+* User ("should not run as root", "should run as ...")
+* Environment ("its environment should include ...")
+* Volumes ("container volume .. should be mounted")
+* Exposed Ports ("container should expose port .. on host port ...")
+* Linking ("it should be linked to ...")
+
+A more detailed example can be found in the [examples](https://github.com/de-wiring/containerspec/tree/master/tests/example-tests) section.
 
 ## Links
 
