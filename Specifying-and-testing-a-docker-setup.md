@@ -9,3 +9,11 @@ This blog post is about test driven infrastructure in a docker-enabled environme
 * about containers being linked to other containers.
 
 It uses ruby, [serverspec](www.serverspec.org) and cucumber to express these tests and make them executable in a very convient way, since the execution "engine" is shipped as a container as well. That means we can use containers to test a container setup!
+
+But why do this, why put labour into testing infrastructure things? Because
+
+* ... this way, developers or architects are able to specify not only a single service, but a system composed of services, running as containers on a single host. An "environment", whether this be development, staging or production.
+* ... this Specification is portable and can be executed on other hosts to ensure that environments are built identically.
+* ... it can be used as a security measure, to ensure having the right containers in place, configured correctly.
+* ... it is a readable way of monitoring: yet written nagios checks like `docker ps | grep .. | wc -l` to check something? 
+ 
