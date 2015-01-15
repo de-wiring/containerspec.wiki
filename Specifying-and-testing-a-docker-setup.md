@@ -228,6 +228,82 @@ Docker container "demo_nginx"
 (...)
 ```
 
+The same can be achieved using cucumber and containerspec. Matchers are similar to the images example above:
+
+```
+$ cd ../containerspec
+$ cat >nginx_present.feature <<EOF
+Feature: Nginx container running correctly.
+
+Scenario: NGINX Container
+  When there is a running container named 'demo_nginx'
+  Then it should run on image 'nginx:1.7.8'
+
+EOF
+
+$ containerspec
+(...)
+Feature: Nginx container running correctly.
+
+  Scenario: NGINX Container                              # features/nginx_present.feature:3
+    When there is a running container named 'demo_nginx' # /project_step_definitions/container_definitions.rb:29
+    Then it should run on image 'nginx:1.7.8'            # /project_step_definitions/container_definitions.rb:240
+
+(...)
+```
+
+What happens if we tweak the image name to, say, nginx:1.7.9. Editing it in vi, running containerspec gives us:
+
+```
+(...)
+eature: Nginx container running correctly.
+
+  Scenario: NGINX Container                              # features/nginx_present.feature:3
+    When there is a running container named 'demo_nginx' # /project_step_definitions/container_definitions.rb:29
+    Then it should run on image 'nginx:1.7.9'            # /project_step_definitions/container_definitions.rb:240
+      1 containers do not run on image nginx:1.7.9, but should: 7a0dd924222c (RuntimeError)
+      /project_step_definitions/container_definitions.rb:245:in `/^(it|they) should run on image '(.*)'$/'
+      features/nginx_present.feature:5:in `Then it should run on image 'nginx:1.7.9''
+
+Failing Scenarios:
+cucumber features/nginx_present.feature:3 # Scenario: NGINX Container
+(...)
+```
+
+Meep. It says `1 containers do not run on image nginx:1.7.9, but should: 7a0dd924222c`. Same when we change the When-Clause to match container named, say, 'demo_nginy':
+
+```
+$ containerspec
+(...)
+  Scenario: NGINX Container                              # features/nginx_present.feature:3
+    When there is a running container named 'demo_nginy' # /project_step_definitions/container_definitions.rb:29
+      No running containers named demo_nginy found (RuntimeError)
+(...)
+```
+
+So this is also helpful in ensure that named containers are present. This matcher is also available for regular expressions, i.e. "nginx_[0-9]".
+
+So lets extends the spec a bit more:
+
+```
+$ cat >nginx_present.feature <<EOF
+Feature: Nginx container running correctly.
+
+Scenario: NGINX Container
+  When there is a running container named 'demo_nginx'
+  Then it should run on image 'nginx:1.7.8'
+  And containers should not expose port '80'
+  And containers should expose port '443' on host port '8443'
+  And container volume '/etc/nginx/sites-enabled' should be mounted
+  And container volume '/var/log/nginx' should not be mounted
+
+EOF
+
+```
+
+These are 
+
+
 ## Links
 
 * [Examples for serverspec/docker resource types](https://github.com/serverspec/serverspec/pull/482)
