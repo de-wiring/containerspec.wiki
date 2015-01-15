@@ -337,4 +337,7 @@ A more detailed example can be found in the [examples](https://github.com/de-wir
 
 ## Links
 
+* [Serverspec](serverspec.org)
 * [Examples for serverspec/docker resource types](https://github.com/serverspec/serverspec/pull/482)
+* [German post on serverspec basics](http://www.infrabricks.de/blog/2014/04/25/serverspec-server-spezifizieren-und-testen/)
+ 
