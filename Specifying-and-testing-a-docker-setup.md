@@ -17,3 +17,11 @@ But why do this, why put labour into testing infrastructure things? Because
 * ... it can be used as a security measure, to ensure having the right containers in place, configured correctly.
 * ... it is a readable way of monitoring: yet written nagios checks like `docker ps | grep .. | wc -l` to check something? 
  
+## Start
+
+The only prerequisite is docker, so let's start by pulling our serverspec and cucumber containers:
+
+```
+$ docker pull dewiring/spec_serverspec
+$ docker pull dewiring/spec_cucumber
+```
