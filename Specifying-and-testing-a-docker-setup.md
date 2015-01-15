@@ -39,15 +39,17 @@ First step would be to express that we expect these images to be present on loca
 ```
 $ mkdir serverspec && cd serverspec
 $ cat >image_exists_spec.rb <<EOF
-describe image 'nginx:1.7.8' do 
+require 'spec_helper.rb'
+
+describe docker_image 'nginx:1.7.8' do 
   it { should exist }
 end
 
-describe image 'node:0.10.33-slim' do 
+describe docker_image 'node:0.10.33-slim' do 
   it { should exist }
 end
 
-describe image 'redis:2.8.12' do 
+describe docker_image 'redis:2.8.12' do 
   it { should exist }
 end
 
@@ -56,7 +58,50 @@ EOF
 
 More infos on serverspec and its syntax can be found on its [resource type page](http://serverspec.org/resource_types.html)
 
+To execute it, run spec_serverspec image, mount docker socket an the current directory to /spec:
+
 ```
-$ 
+$ docker run \
+  --rm \
+  -v /var/run/docker.sock:/var/run/docker.sock:ro \
+  -v `pwd`:/spec \
+  dewiring/spec_serverspec
+```
+
+To make it easier we alias it:
+```
+$ alias serverspec="docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro -v `pwd`:/spec dewiring/spec_serverspec"
+
+$ serverspec
+/usr/bin/ruby2.1 -I/var/lib/gems/2.1.0/gems/rspec-support-3.1.2/lib:/var/lib/gems/2.1.0/gems/rspec-core-3.1.7/lib /var/lib/gems/2.1.0/gems/rspec-core-3.1.7/exe/rspec --pattern spec/localhost/\*_spec.rb
+
+Docker image "nginx:1.7.8"
+  should exist
+
+Docker image "node:0.10.33-slim"
+  should exist
+
+Docker image "redis:2.8.12"
+  should exist
+
+Finished in 0.13388 seconds (files took 0.36542 seconds to load)
+3 examples, 0 failures
+```
+
+Easy. Play around with the image names of the spec file to i.e. provoke errors. Also express the inverse meaning that for example an apache2 image should not be present:
+
+```
+$ cat >no_apache_spec.rb <<EOF
+require 'spec_helper.rb'
+
+describe docker_image 'dockerfile/apache2' do 
+  it { should_not exist }
+end
+EOF
+
+$ serverspec
+(...)
+Docker image "dockerfile/apache2"
+  should not exist
 ```
 
