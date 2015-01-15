@@ -175,3 +175,11 @@ Feature: NGINX-Image present and valid
 10 steps (10 passed)
 0m3.040s
 ```
+
+How does it work?
+ 
+* *Given* would locate and (if necessary) pull the specified image
+* *When* selects the image to be inspected according to its name
+* *Then* uses `docker inspect` to query fields and compare with the spec.
+
+To learn more about supported Given/When/Then matchers, see the according [Wiki](https://github.com/de-wiring/containerspec/wiki/Step-definitions-overview) Page.
