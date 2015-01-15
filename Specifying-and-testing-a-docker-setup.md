@@ -25,3 +25,38 @@ The only prerequisite is docker, so let's start by pulling our serverspec and cu
 $ docker pull dewiring/spec_serverspec
 $ docker pull dewiring/spec_cucumber
 ```
+
+To describe a setup, we would also need containers to test against. Pull some more images to play with:
+
+```
+$ docker pull nginx:1.7.8
+$ docker pull node:0.10.33-slim
+$ docker pull redis:2.8.12
+```
+
+First step would be to express that we expect these images to be present on local storage. Let's try this using serverspec:
+
+```
+$ mkdir serverspec && cd serverspec
+$ cat >image_exists_spec.rb <<EOF
+describe image 'nginx:1.7.8' do 
+  it { should exist }
+end
+
+describe image 'node:0.10.33-slim' do 
+  it { should exist }
+end
+
+describe image 'redis:2.8.12' do 
+  it { should exist }
+end
+
+EOF
+```
+
+More infos on serverspec and its syntax can be found on its [resource type page](http://serverspec.org/resource_types.html)
+
+```
+$ 
+```
+
