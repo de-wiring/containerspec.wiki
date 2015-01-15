@@ -105,3 +105,49 @@ Docker image "dockerfile/apache2"
   should not exist
 ```
 
+Using serverspec we're able to express conditions upon image properties yielded by `docker inspect`, i.e.:
+
+```
+$ cat >nginx_port_spec.rb <<EOF
+require 'spec_helper.rb'
+
+describe docker_image 'nginx:1.7.8' do 
+  its(['Config.ExposedPorts']) { should include '443/tcp' }
+  its(['Author']) { should match /^NGINX Docker Maintainers.*/ } 
+end
+EOF
+
+$ serverspec
+(...)
+Docker image "nginx:1.7.8"
+  ["Config.ExposedPorts"]
+    should include "443/tcp"
+  ["Author"]
+    should match /^NGINX Docker Maintainers.*/
+```
+
+Using this syntax we're able to check upon all inspection values, comparing strings, regular expressions and array inclusion.
+
+Serverspec syntax is a DSL of ruby. Given Cucumber and its Gherkin syntax, this can also be expressed in a more human-readable fashion:
+
+```
+$ cd ..
+$ mkdir containerspec && cd containerspec
+$ cat >nginx_image.feature <<EOF
+Feature: NGINX-Image present and valid
+
+Scenario: NGINX Base Image
+  Given i pull 'nginx:1.7.8'
+  When there are images tagged 'nginx:1.7.8'
+  Then 'Author' should be like 'NGINX Docker Maintainers'
+  Then within Config, 'Env' should be set
+  Then within Config, 'Env' should be like 'NGINX_VERSION=1.7.8-1~wheezy'
+  Then within Config, 'ExposedPorts' should be set
+  Then within Config, 'ExposedPorts' should be like '80/tcp'
+  Then within Config, 'ExposedPorts' should be like '443/tcp'
+  Then within Config, 'Volumes' should be like '/var/cache/nginx'
+  Then within Config, 'Cmd' should be like '["nginx", "-g", "daemon off;"]'
+EOF
+```
+
+This includes
