@@ -196,7 +196,7 @@ Now great that we have images and they look ok, next step is to do the same with
 $ docker run \
 	--detach \
 	--name "demo_nginx" \
-	-v /tmp:/etc/nginx/sites-enabled \
+	-v /tmp:/usr/share/nginx/html \
 	-p 8443:443 \
 	nginx:1.7.8
 26cd62727d604aede035256f87d9ca87d0870e66be7a1b9b23b40ea789744bbb
@@ -213,7 +213,7 @@ describe docker_container 'demo_nginx' do
   it { should exist }
   it { should be_running }
 
-  it { should have_volume('/etc/nginx/sites-enabled','/tmp') }
+  it { should have_volume('/usr/share/nginx/html','/tmp') }
   its(['HostConfig.PortBindings']) { should include '443/tcp' } 
 
 end
@@ -224,7 +224,7 @@ $ serverspec
 Docker container "demo_nginx"
   should exist
   should be running
-  should have volume "/etc/nginx/sites-enabled", "/tmp"
+  should have volume "/usr/share/nginx/html", "/tmp"
   ["HostConfig.PortBindings"]
     should include "443/tcp"
 (...)
