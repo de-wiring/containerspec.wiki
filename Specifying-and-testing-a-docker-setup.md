@@ -338,7 +338,7 @@ A more detailed example can be found in the [examples](https://github.com/de-wir
 
 So what is this good for? We can express a functional application as a set of containers that must be present and running, with certain properties, how they are linked together, what ports they expose and so on. This could possibly be integrated into monitoring processes. Furthermore we can express security checks, not only on running containers but also on images that are pulled from registries, i.e. if certain versions of packages or images are present, which images may run privileged and which may not, and so on.
 
-So it quite a number of use cases for writing spec for a docker container world.
+So there are quite a number of use cases for using specs in a docker container world.
 
 ## Links
 
