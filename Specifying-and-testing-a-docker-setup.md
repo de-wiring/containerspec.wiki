@@ -2,10 +2,10 @@ This blog post is about test driven infrastructure in a docker-enabled environme
 
 * about what images are stored on local docker storage,
 * what properties these images have (i.e. where they come from),
-* whether images comply to certain standard (i.e. pre-defined ports to be exposed).
+* whether images comply to certain standards (i.e. pre-defined ports to be exposed).
 * about containers that are running (or not),
 * what images they're built on,
-* what properties they have (i.e. run as non-root, expose ports, ...),
+* what properties containers have (i.e. run as non-root, expose ports, ...),
 * about containers being linked to other containers.
 
 It uses ruby, [serverspec](www.serverspec.org) and cucumber to express these tests and make them executable in a very convient way, since the execution "engine" is shipped as a container as well. That means we can use containers to test a container setup!
